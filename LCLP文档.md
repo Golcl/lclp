@@ -260,12 +260,25 @@ let str='吕朝林'
 this.$LCLP.pinyin(str) // ['lvchaolin', 'lcl']
 ```
 
-## 按条件查询数据
+## 指定属性值查询数据并返回该元素以及下标
 
-> this.$LCLP.queryData(dataArray, conditionFunction)
-> dataArray：需要查询的数据数组
-> conditionFunction：用来判断数据是否符合条件的函数 （(item) => item.age > 25）
-> 返回一个满足条件的新的数组，都不满足条件则返回空数组
+> this.$LCLP.findItemByProp(data, prop, value)
+> data：需要查询的数据数组
+> prop：属性名
+> value：属性值
+> 返回一个对象：{item:满足条件的元素, index:该元素下标}
+
+```js
+const data = [
+  { name: 'apple', color: 'red' },
+  { name: 'banana', color: 'yellow' },
+  { name: 'orange', color: 'orange' }
+];
+const prop = 'name';
+const value = 'banana';
+const result = this.$LCLP.findItemByProp(data, prop, value);
+console.log(result); // 输出: { item: { name: 'banana', color: 'yellow' }, index: 1 }
+```
 
 ## 搜索、查询
 

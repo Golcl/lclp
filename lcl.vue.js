@@ -645,6 +645,15 @@ const LCLP = {
     }
     return [result.toLowerCase(), abbreviation];
   },
+  //@------------------------根据某个属性值查询数据-----------------------@//
+  findItemByProp(data, prop, value) {
+    for (let i = 0; i < data.length; i++) {
+      if (data[i][prop] === value) {
+        return { item: data[i], index: i };
+      }
+    }
+    return null;
+  },
   //@------------------------模糊或关键字搜索、查询-----------------------@//
   search(dataList, keyName, keyword) {
     const pinyinCache = {};
