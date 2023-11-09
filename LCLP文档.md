@@ -1,6 +1,6 @@
 # LCLP 使用文档
 
-## 全局引入VUE
+## 全局引入VUE2
 
 > main.js:
 
@@ -13,8 +13,30 @@ Vue.prototype.$LCLP = LCLP;//  自己封装的函数
 
 ```js
 let t='123';
-this.$LCLP.getDataType(t);
+this.$LCLP.getDataType(t); //获取数据类型
+
 ```
+
+## 全局引入VUE3
+
+> main.js：
+
+```js
+//  引入 封装的 LCLP --自己封装的函数
+import LCLP from './utils/lcl.vue';
+app.config.globalProperties.$LCLP = LCLP; // 将 LCLP 变量挂载到全局配置属性上
+```
+
+> .vue组件中：
+
+```js
+  import {getCurrentInstance} from 'vue'; // vue引入getCurrentInstance
+  const instance = getCurrentInstance();
+  const LCLP = instance.appContext.config.globalProperties.$LCLP; // 自己封装的函数
+  LCLP.removeDupChars('hello world123321');// 字符串去重
+```
+
+
 
 ## 本地存储
 
@@ -298,6 +320,15 @@ console.log(result); // 输出: { item: { name: 'banana', color: 'yellow' }, ind
    ];
 this.$LCLP.search(data, 'name', 'zs') // { name: '张三', age: 25, gender: '男', city: '北京' }
 
+ const data = [
+    { name: '张三', age: 25, gender: '男', city: '北京' },
+    { name: '李四', age: 25, gender: '女', city: '北京' },
+    { name: '王五', age: 20, gender: '男', city: '广州' },
+    { name: '赵六', age: 35, gender: '女', city: '深圳' },
+    { name: 'Tom', age: 28, gender: '男', city: '上海' },
+    { name: 'Jerry', age: 22, gender: '男', city: '上海' },
+   ];
+
 ```
 
 ## 替换指定字符
@@ -360,8 +391,8 @@ this.$LCLP.fmtByte(1024);  // [1, 'KB', '1.00 KB']
 > 作用：指定下标，让它及它后面的元素放在最前面，让它之前的元素移到数组尾部，实现循环置换的目的 
 
 ```js
-  let arr = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-  let newArr = this.$LCLP.shuffleArray(arr, 5); // [6, 7, 8, 9, 1, 2, 3, 4, 5]
+  let arr = [0, 1, 2, 3, 4,5, 6, 7, 8];
+  let newArr = this.$LCLP.shuffleArray(arr, 5); // [5, 6, 7, 8, 0, 1, 2, 3, 4]
 ```
 
 ## 预览图片
