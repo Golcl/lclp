@@ -87,12 +87,12 @@ console.log(chars);
 import LCLP from "lclp";
 
 const users = [
-  { name: "吕朝林", id: 1 },
+  { name: "李明", id: 1 },
   { name: "张三", id: 2 },
   { name: "李四", id: 3 },
 ];
 
-console.log(LCLP.search(users, "name", "lcl"));
+console.log(LCLP.search(users, "name", "lm"));
 console.log(LCLP.search(users, "name", "zhang"));
 ```
 

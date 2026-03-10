@@ -137,7 +137,7 @@ LCLP.getTimeDiff(
 ## pinyin
 
 ```ts
-LCLP.pinyin("吕朝林"); // ['lvchaolin', 'lcl']
+LCLP.pinyin("李明"); // ['liming', 'lm']
 ```
 
 ## findItemByProp
@@ -158,12 +158,12 @@ const found = LCLP.findItemByProp(
 ```ts
 const result = LCLP.search(
   [
-    { name: "吕朝林", id: 1 },
+    { name: "李明", id: 1 },
     { name: "张三", id: 2 },
     { name: "李四", id: 3 },
   ],
   "name",
-  "lcl",
+  "lm",
 );
 ```
 

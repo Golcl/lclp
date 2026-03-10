@@ -5,49 +5,51 @@
 > main.js:
 
 ```js
-import LCLP from '@/util/lcl.vue.js';
-Vue.prototype.$LCLP = LCLP;//  自己封装的函数
+import LCLP from "@/util/lcl.vue.js";
+Vue.prototype.$LCLP = LCLP; //  自己封装的函数
 ```
 
 > vue 组件中使用：
 
 ```js
-let t='123';
+let t = "123";
 this.$LCLP.getDataType(t); //获取数据类型
-
 ```
 
 ## 全局引入VUE3
 
-> main.js：
+> main.ts：
 
 ```js
 //  引入 封装的 LCLP --自己封装的函数
 import LCLP from './utils/lcl.vue';
-app.config.globalProperties.$LCLP = LCLP; // 将 LCLP 变量挂载到全局配置属性上
+app.config.globalProperties.$LCLP = LCLP; // 将 LCLP 变量注册到全局配置属性上
+declare module 'vue' {
+  interface ComponentCustomProperties {
+    $LCLP: object
+  }
+}
 ```
 
 > .vue组件中：
 
-```js
-  import {getCurrentInstance} from 'vue'; // vue引入getCurrentInstance
-  const instance = getCurrentInstance();
-  const LCLP = instance.appContext.config.globalProperties.$LCLP; // 自己封装的函数
-  LCLP.removeDupChars('hello world123321');// 字符串去重
+```vue
+import {getCurrentInstance} from 'vue'; // vue引入getCurrentInstance const
+instance = getCurrentInstance(); const LCLP =
+instance.appContext.config.globalProperties.$LCLP; // 自己封装的函数
+LCLP.removeDupChars('hello world123321');// 字符串去重
 ```
-
-
 
 ## 本地存储
 
 > local：本地存储对象
 
-| 方法                   | 描述       |      |
-| ---------------------- | ---------- | ---- |
-| local. set(key, value) | 存值、修改 |      |
-| local. get(key)        | 取值       |      |
-| local. del(key)        | 删除       |      |
-| local. clear()         | 清空存储器 |      |
+| 方法                   | 描述       |     |
+| ---------------------- | ---------- | --- |
+| local. set(key, value) | 存值、修改 |     |
+| local. get(key)        | 取值       |     |
+| local. del(key)        | 删除       |     |
+| local. clear()         | 清空存储器 |     |
 
 ## 获取数据类型
 
@@ -56,7 +58,7 @@ app.config.globalProperties.$LCLP = LCLP; // 将 LCLP 变量挂载到全局配�
 > 返回的是改数据的 数据类型
 
 ```js
-let o=123
+let o = 123;
 this.$LCLP.getDataType(o); // Number
 ```
 
@@ -66,8 +68,8 @@ this.$LCLP.getDataType(o); // Number
 > str: 需要去重的字符串
 
 ```js
- let char = this.$LCLP.removeDupChars('hello world123321');
-     console.log(char); // helo wrd123
+let char = this.$LCLP.removeDupChars("hello world123321");
+console.log(char); // helo wrd123
 ```
 
 ## 数组去重 (简单类型)
@@ -77,13 +79,13 @@ this.$LCLP.getDataType(o); // Number
 
 ```js
 let arr = this.$LCLP.removeDuplicates([1, 2, 3, 4, 2, 3, 4, 5]);
-        console.log(arr); //[1, 2, 3, 4, 5]
+console.log(arr); //[1, 2, 3, 4, 5]
 ```
 
 ## 数组去重（复杂深度去重）
 
 > this.$LCLP.deepRemoveDuplicates(arrList)
-> arrList: 复杂类型的数组 
+> arrList: 复杂类型的数组
 
 ```js
     let arrList = [
@@ -98,10 +100,8 @@ let arr = this.$LCLP.removeDuplicates([1, 2, 3, 4, 2, 3, 4, 5]);
         //[{"name":"apple","color":"red"},
            {"name":"orange","color":"orange"},
            {"name":"banana","color":"yellow"}]
-        
+
 ```
-
-
 
 ## 开启浏览器全屏显示
 
@@ -119,13 +119,13 @@ this.$LCLP.offFullView();
 
 > this.$LCLP.getRandom(min, max);
 > 生成一个最小值为min ,最大值为max之间的一个随机数
-> min: 最小值 
+> min: 最小值
 > max最大值
 > 返回的是一个 min ~max之间的随机数
 
 ```js
-let min=10
-let max=100
+let min = 10;
+let max = 100;
 this.$LCLP.getRandom(min, max); // 10 ~ 100 之间的一个随机数
 ```
 
@@ -138,13 +138,13 @@ this.$LCLP.getRandom(min, max); // 10 ~ 100 之间的一个随机数
 
 ```js
 //1、 单个使用方法如：
-let el=this.$refs.h2
-this.$LCLP.DBCText(el)
+let el = this.$refs.h2;
+this.$LCLP.DBCText(el);
 // 2、多个使用方法如：
-let le2=this.$refs.h2
-let le3=this.$refs.h3
-let le4=this.$refs.h4
-this.$LCLP.DBCText([le2,le3,le4])
+let le2 = this.$refs.h2;
+let le3 = this.$refs.h3;
+let le4 = this.$refs.h4;
+this.$LCLP.DBCText([le2, le3, le4]);
 ```
 
 ## 防抖(延迟执行) 常用
@@ -158,17 +158,17 @@ this.$LCLP.DBCText([le2,le3,le4])
 
 ```js
 //-----------------------------延迟执行
-const debounceDFn= this.$LCLP.debounceDelay(); //(延迟执行) 常用
-   const fn = () => {
-          console.log('防抖执行的函数');
-        };
-  debounceDFn(fn, 2000); // 调用防抖（延迟）
+const debounceDFn = this.$LCLP.debounceDelay(); //(延迟执行) 常用
+const fn = () => {
+  console.log("防抖执行的函数");
+};
+debounceDFn(fn, 2000); // 调用防抖（延迟）
 //-----------------------------立即执行
-const debounceIFn=this.$LCLP.debounceInstant();//(立即执行) 注意：这里需要传两个参数 fn 和 time
-  const fn = () => {
-          console.log('防抖执行的函数');
-        };
-  debounceIFn(fn, 2000); // 调用防抖（立即） 注意：这里需要传两个参数 fn 和 time
+const debounceIFn = this.$LCLP.debounceInstant(); //(立即执行) 注意：这里需要传两个参数 fn 和 time
+const fn = () => {
+  console.log("防抖执行的函数");
+};
+debounceIFn(fn, 2000); // 调用防抖（立即） 注意：这里需要传两个参数 fn 和 time
 ```
 
 ## 节流阀
@@ -182,17 +182,17 @@ const debounceIFn=this.$LCLP.debounceInstant();//(立即执行) 注意：这里�
 
 ```js
 //-----------------------------延迟执行
-const throttleDFn= this.$LCLP.throttleDelay(); //(延迟执行) 常用
-   const fn = () => {
-          console.log('节流阀执行的函数');
-        };
-  debounceDFn(fn, 2000); // 调用节流阀（延迟）
+const throttleDFn = this.$LCLP.throttleDelay(); //(延迟执行) 常用
+const fn = () => {
+  console.log("节流阀执行的函数");
+};
+debounceDFn(fn, 2000); // 调用节流阀（延迟）
 //-----------------------------立即执行
-const throttleIFn=this.$LCLP.throttleInstant();//(立即执行) 注意：这里需要传两个参数 fn 和 time
-  const fn = () => {
-          console.log('节流阀执行的函数');
-        };
-  debounceIFn(fn, 2000); // 调用节流阀（立即） 注意：这里需要传两个参数 fn 和 time
+const throttleIFn = this.$LCLP.throttleInstant(); //(立即执行) 注意：这里需要传两个参数 fn 和 time
+const fn = () => {
+  console.log("节流阀执行的函数");
+};
+debounceIFn(fn, 2000); // 调用节流阀（立即） 注意：这里需要传两个参数 fn 和 time
 ```
 
 ## 数据分类（按对象的某一个属性）
@@ -203,17 +203,17 @@ const throttleIFn=this.$LCLP.throttleInstant();//(立即执行) 注意：这里�
 > prop：属性名，按照这个属性名进行分类
 
 ```js
-  //  数据分类
-        const arr = [
-          { name: 'John', age: 25, gender: 'male' },
-          { name: 'Sarah', age: 30, gender: 'female' },
-          { name: 'Bob', age: 20, gender: 'male' },
-          { name: 'Mike', age: 35, gender: 'male' },
-          { name: 'Emily', age: 28, gender: 'female' },
-        ];
-        const result = this.$LCLP.classifyByProperty(arr, 'gender');
-        console.log(result); // 是一个分类好的对象如下：
- /*  {
+//  数据分类
+const arr = [
+  { name: "John", age: 25, gender: "male" },
+  { name: "Sarah", age: 30, gender: "female" },
+  { name: "Bob", age: 20, gender: "male" },
+  { name: "Mike", age: 35, gender: "male" },
+  { name: "Emily", age: 28, gender: "female" },
+];
+const result = this.$LCLP.classifyByProperty(arr, "gender");
+console.log(result); // 是一个分类好的对象如下：
+/*  {
     "male": [
         {"name": "John","age": 25,"gender": "male"},
         {"name": "Bob","age": 20,"gender": "male"},
@@ -234,8 +234,8 @@ const throttleIFn=this.$LCLP.throttleInstant();//(立即执行) 注意：这里�
 > 返回的是：200,000
 
 ```js
-let number=200000
-this.$LCLP.fmtNum(number) //200,000
+let number = 200000;
+this.$LCLP.fmtNum(number); //200,000
 ```
 
 ## 获取大概过去多长时间
@@ -245,7 +245,7 @@ this.$LCLP.fmtNum(number) //200,000
 > 返回的是：1小时前、1天前、1月前、1年前...
 
 ```js
-let o= Date.now() - 3600000 //  Date.now() 表示当前的时间 毫秒
+let o = Date.now() - 3600000; //  Date.now() 表示当前的时间 毫秒
 console.log(this.$LCLP.timePass(o)); // 1小时前
 ```
 
@@ -278,8 +278,8 @@ this.$LCLP.getTimeDiff(date1, date2)
 > 返回的是一个数组，第一个元素是全拼，第二个元素是简拼
 
 ```js
-let str='吕朝林' 
-this.$LCLP.pinyin(str) // ['lvchaolin', 'lcl']
+let str = "李明";
+this.$LCLP.pinyin(str); // ['liming', 'lm']
 ```
 
 ## 指定属性值查询数据并返回该元素以及下标
@@ -292,12 +292,12 @@ this.$LCLP.pinyin(str) // ['lvchaolin', 'lcl']
 
 ```js
 const data = [
-  { name: 'apple', color: 'red' },
-  { name: 'banana', color: 'yellow' },
-  { name: 'orange', color: 'orange' }
+  { name: "apple", color: "red" },
+  { name: "banana", color: "yellow" },
+  { name: "orange", color: "orange" },
 ];
-const prop = 'name';
-const value = 'banana';
+const prop = "name";
+const value = "banana";
 const result = this.$LCLP.findItemByProp(data, prop, value);
 console.log(result); // 输出: { item: { name: 'banana', color: 'yellow' }, index: 1 }
 ```
@@ -310,25 +310,24 @@ console.log(result); // 输出: { item: { name: 'banana', color: 'yellow' }, ind
 > 参数：dataList, keyName, keyword，分别表示 搜索的数据列表、要搜索的属性名、要搜索的关键字
 
 ```js
-  const data = [
-    { name: '张三', age: 25, gender: '男', city: '北京' },
-    { name: '李四', age: 30, gender: '女', city: '上海' },
-    { name: '王五', age: 20, gender: '男', city: '广州' },
-    { name: '赵六', age: 35, gender: '女', city: '深圳' },
-    { name: 'Tom', age: 28, gender: '男', city: '纽约' },
-    { name: 'Jerry', age: 22, gender: '女', city: '旧金山' },
-   ];
-this.$LCLP.search(data, 'name', 'zs') // { name: '张三', age: 25, gender: '男', city: '北京' }
+const data = [
+  { name: "张三", age: 25, gender: "男", city: "北京" },
+  { name: "李四", age: 30, gender: "女", city: "上海" },
+  { name: "王五", age: 20, gender: "男", city: "广州" },
+  { name: "赵六", age: 35, gender: "女", city: "深圳" },
+  { name: "Tom", age: 28, gender: "男", city: "纽约" },
+  { name: "Jerry", age: 22, gender: "女", city: "旧金山" },
+];
+this.$LCLP.search(data, "name", "zs"); // { name: '张三', age: 25, gender: '男', city: '北京' }
 
- const data = [
-    { name: '张三', age: 25, gender: '男', city: '北京' },
-    { name: '李四', age: 25, gender: '女', city: '北京' },
-    { name: '王五', age: 20, gender: '男', city: '广州' },
-    { name: '赵六', age: 35, gender: '女', city: '深圳' },
-    { name: 'Tom', age: 28, gender: '男', city: '上海' },
-    { name: 'Jerry', age: 22, gender: '男', city: '上海' },
-   ];
-
+const data = [
+  { name: "张三", age: 25, gender: "男", city: "北京" },
+  { name: "李四", age: 25, gender: "女", city: "北京" },
+  { name: "王五", age: 20, gender: "男", city: "广州" },
+  { name: "赵六", age: 35, gender: "女", city: "深圳" },
+  { name: "Tom", age: 28, gender: "男", city: "上海" },
+  { name: "Jerry", age: 22, gender: "男", city: "上海" },
+];
 ```
 
 ## 替换指定字符
@@ -340,9 +339,9 @@ this.$LCLP.search(data, 'name', 'zs') // { name: '张三', age: 25, gender: '男
 > isReplaceAll：是否全部替换（可选，默认为`false`替换第一个）true全部替换
 
 ```js
-  const str = 'hello world, world';
-  this.$LCLP.replaceString(str, 'world', 'vue', false) // hello vue, world
-  this.$LCLP.replaceString(str, 'world', 'vue', true) // hello vue, vue
+const str = "hello world, world";
+this.$LCLP.replaceString(str, "world", "vue", false); // hello vue, world
+this.$LCLP.replaceString(str, "world", "vue", true); // hello vue, vue
 ```
 
 ## 排序（支持：数字、字母、时间排序）
@@ -355,44 +354,43 @@ this.$LCLP.search(data, 'name', 'zs') // { name: '张三', age: 25, gender: '男
 > 注意：时间排序支持对不同时间格式的字符串进行排序 如：YYYY-MM-DD HH:mm:ss或YYYYMMDDHHmmss，也支持系统时间格式
 
 ```js
-        const data = [
-          { name: 'Tom', age: 28, birthday: '1993-01-01' },
-          { name: 'Jerry', age: 22, birthday: '1999-05-10' },
-          { name: 'Alice', age: 32, birthday: '1989-11-22' },
-          { name: 'Bob', age: 30, birthday: '1991-07-05' },
-        ];
+const data = [
+  { name: "Tom", age: 28, birthday: "1993-01-01" },
+  { name: "Jerry", age: 22, birthday: "1999-05-10" },
+  { name: "Alice", age: 32, birthday: "1989-11-22" },
+  { name: "Bob", age: 30, birthday: "1991-07-05" },
+];
 
-        const sortedData1 = this.$LCLP.sortByKey(data, 'birthday', true);
-        // 结果：
-		[
-		{name: 'Alice', age: 32, birthday: '1989-11-22'},
-		{name: 'Bob', age: 30, birthday: '1991-07-05'},
-		{name: 'Tom', age: 28, birthday: '1993-01-01'},
-		{name: 'Jerry', age: 22, birthday: '1999-05-10'}
-		]
-
+const sortedData1 = this.$LCLP.sortByKey(data, "birthday", true);
+// 结果：
+[
+  { name: "Alice", age: 32, birthday: "1989-11-22" },
+  { name: "Bob", age: 30, birthday: "1991-07-05" },
+  { name: "Tom", age: 28, birthday: "1993-01-01" },
+  { name: "Jerry", age: 22, birthday: "1999-05-10" },
+];
 ```
 
 ## 字节格式化
 
 > this.$LCLP. fmtByte(bytes);
-> bytes: 字节   如：1024
+> bytes: 字节 如：1024
 > 返回一个数组，数组元素分别是`['大小', '单位', '大小及单位']`
 
 ```js
-this.$LCLP.fmtByte(1024);  // [1, 'KB', '1.00 KB']
+this.$LCLP.fmtByte(1024); // [1, 'KB', '1.00 KB']
 ```
 
 ## 循环置换数组元素
 
-> this.$LCLP.shuffleArray(*arr*, index);
+> this.$LCLP.shuffleArray(_arr_, index);
 > arr: 数组
 > index: 下标
-> 作用：指定下标，让它及它后面的元素放在最前面，让它之前的元素移到数组尾部，实现循环置换的目的 
+> 作用：指定下标，让它及它后面的元素放在最前面，让它之前的元素移到数组尾部，实现循环置换的目的
 
 ```js
-  let arr = [0, 1, 2, 3, 4,5, 6, 7, 8];
-  let newArr = this.$LCLP.shuffleArray(arr, 5); // [5, 6, 7, 8, 0, 1, 2, 3, 4]
+let arr = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+let newArr = this.$LCLP.shuffleArray(arr, 5); // [5, 6, 7, 8, 0, 1, 2, 3, 4]
 ```
 
 ## 预览图片
@@ -401,8 +399,23 @@ this.$LCLP.fmtByte(1024);  // [1, 'KB', '1.00 KB']
 > url: 图片地址
 
 ```js
-  this.$LCLP.createScaleImage(
-          'https://file.iviewui.com/images/image-demo-10.jpg',
-        );
+this.$LCLP.createScaleImage(
+  "https://file.iviewui.com/images/image-demo-10.jpg",
+);
 ```
 
+## 深拷贝
+
+> this.$LCLP.deepClone(obj)
+>
+> obj：复杂类型的数据
+
+```js
+let data = [
+  { name: "Tom", age: 28, birthday: "1993-01-01" },
+  { name: "Jerry", age: 22, birthday: "1999-05-10" },
+  { name: "Alice", age: 32, birthday: "1989-11-22" },
+  { name: "Bob", age: 30, birthday: "1991-07-05" },
+];
+let deepData = this.$LCLP.deepClone(data);
+```

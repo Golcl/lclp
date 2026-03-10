@@ -15,7 +15,7 @@ import LCLP from "lclp";
 
 const type = LCLP.getDataType(123);
 const chars = LCLP.removeDupChars("hello world123321");
-const pinyin = LCLP.pinyin("吕朝林");
+const pinyin = LCLP.pinyin("李明");
 
 console.log(type, chars, pinyin);
 ```

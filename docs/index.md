@@ -28,7 +28,7 @@ const groups = LCLP.classifyByProperty(
   ],
   "role",
 );
-const pinyin = LCLP.pinyin("吕朝林");
+const pinyin = LCLP.pinyin("李明");
 
 console.log(text);
 console.log(groups);
