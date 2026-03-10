@@ -1,0 +1,48 @@
+{
+  "name": "lclp",
+  "version": "1.0.0",
+  "description": "A TypeScript utility library with pinyin search, data helpers, DOM helpers, and browser utilities.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "npm run build:lib && npm run docs:build",
+    "build:lib": "tsup",
+    "typecheck": "tsc --noEmit",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "prepublishOnly": "npm run build:lib"
+  },
+  "keywords": [
+    "typescript",
+    "utils",
+    "pinyin",
+    "search",
+    "browser",
+    "vue"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.14",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.2",
+    "vitepress": "^1.6.3"
+  }
+}
